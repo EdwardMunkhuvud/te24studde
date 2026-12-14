@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Åh Dorian! · Linns skrivrum</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#302424;--wine:#78243d;--paper:#fbf6ed;--line:#e1d5c6;--soft:#715f59;--gold:#efd0a0;--type:Georgia,'Times New Roman',serif;--size:20px;scroll-padding-top:92px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 'Avenir Next','Segoe UI',Arial,sans-serif}
+button,a,textarea,select{font:inherit;color:inherit;touch-action:manipulation}
+button,a,select,input{cursor:pointer}
+a{text-underline-offset:4px}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #cf9042;outline-offset:3px}
+svg{display:block;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1100px,89%);margin:auto}
+header{color:#fff3dc;background:radial-gradient(ellipse at 74% 61%,#882941,transparent 46%),linear-gradient(112deg,#2c0d19,#561629 58%,#360c18);position:relative;isolation:isolate;overflow:hidden}
+header:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect filter='url(%23n)' width='100%25' height='100%25'/%3E%3C/svg%3E")}
+.row,.link,.act,nav button,.kicker{display:flex;align-items:center;gap:9px}
+.row{justify-content:space-between}
+.top{border-bottom:1px solid #f6dbac47;height:65px;font-size:14px}
+.link{text-decoration:none}
+.link:hover{text-decoration:underline}
+.top .link svg{transition:transform .2s}
+.link:hover svg{transform:translateX(-4px)}
+.top button{color:#ffeacb}
+.top button:hover{color:white}
+.hero{position:relative;display:flex;align-items:center;min-height:380px;padding:48px 0 58px}
+.blurb{width:59%;z-index:1;pointer-events:none}
+.kicker,.label{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--wine)}
+.kicker{color:var(--gold);gap:14px}
+.kicker:before{content:'';width:36px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(84px,9.4vw,129px)/1.07 'Times New Roman',serif;letter-spacing:-.06em;margin:19px 0 18px}
+h1 i{font-weight:normal}
+.hero p{font:normal clamp(23px,2.1vw,30px)/1.38 var(--type);color:#f7dece;max-width:570px;text-wrap:balance}
+.art{position:absolute;right:-2%;height:100%;width:46%;top:0;transition:transform .45s}
+.art:hover{transform:scale(1.035)}
+.art svg{width:100%;height:100%;stroke:none;overflow:visible}
+.spark{animation:glow 4s infinite alternate}
+@keyframes glow{from{opacity:.42}to{opacity:1}}
+nav{background:#fffaf2f7;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:4;backdrop-filter:blur(12px)}
+nav .wrap{display:flex;gap:clamp(20px,5vw,76px)}
+nav button{font-weight:600;font-size:15px;position:relative;height:66px;color:var(--soft);gap:10px}
+nav button svg{width:20px;height:20px}
+nav button[aria-pressed=true],nav button:hover{color:var(--wine)}
+nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--wine)}
+#progress{height:3px;background:#bc825b;position:absolute;bottom:-3px}
+main{padding:53px 0 70px}
+.layout{display:grid;grid-template-columns:235px minmax(0,720px);gap:clamp(42px,8vw,112px)}
+aside{align-self:start;position:sticky;top:110px}
+aside .label{margin:8px 0 19px}
+#toc a{display:flex;align-items:baseline;text-decoration:none;gap:14px;padding:10px 0;color:var(--soft);font-size:15px}
+#toc span,.num{font:italic 17px var(--type);color:#976758}
+#toc a.active,#toc a:hover{color:var(--wine);font-weight:bold}
+#toc a.active:after{content:'✦';margin-left:auto;font-size:13px}
+#toc{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.act,select{font-size:14px;font-weight:600;border:1px solid #d6c3b4;padding:9px 15px;border-radius:9px;color:var(--wine);justify-content:center;min-height:43px;background:#fffaf3}
+.act:hover,select:hover{border-color:var(--wine);background:#f6e8df}
+.primary,.primary:hover{color:white;background:var(--wine)}
+.primary:hover{background:#57192d}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#reader .tools{margin-top:7px}
+h2,h3,summary{font:normal 43px/1.13 var(--type);letter-spacing:-.035em;text-wrap:balance}
+h3,summary{font-size:29px}
+section>h2{margin-bottom:15px}
+#bodytext p,.reading{font:var(--size)/1.72 var(--type);margin-top:17px}
+#bodytext section+section{padding-top:36px;margin-top:35px;border-top:1px solid var(--line)}
+#bodytext section:first-child p:first-of-type:first-letter{font:3.35em/.83 var(--type);float:left;color:var(--wine);padding:7px 8px 0 0}
+#bodytext .row{align-items:flex-start;gap:12px}
+.icon{padding:10px;border:1px solid var(--line);border-radius:50%;color:var(--wine);flex:none}
+.icon:hover{background:#f3e5d9}
+blockquote{margin:24px 0 0;padding:4px 0 4px 23px;border-left:3px solid #b88e56;color:var(--wine);font:italic 1.2em/1.48 var(--type)}
+#bodytext blockquote{font-size:calc(var(--size) * 1.2)}
+small,.muted{color:var(--soft);font-size:14px}
+.end{margin:36px 0 0;border-top:1px solid var(--line);padding-top:25px}
+.narrow{max-width:810px;margin:auto}
+.lead{font:21px/1.55 var(--type);margin:14px 0 26px;color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--wine)}
+details[open] summary:after{content:'−'}
+.box{padding:clamp(20px,4vw,36px);background:#f3e8da;border-radius:15px;margin-top:22px}
+.box h3,.source h3{margin:10px 0 15px}
+.box p+p,.source p+p{margin-top:12px}
+#compare{position:relative;text-align:center;border-radius:16px;background:radial-gradient(ellipse,#872941,#380f1c);color:var(--gold);padding:12px 0 25px;margin-bottom:30px}
+#compare svg{height:275px;width:100%;stroke:none}
+#compare label{display:flex;gap:15px;align-items:center;justify-content:center;font-size:14px}
+input[type=range]{accent-color:#e4b575;width:48%;min-height:30px;cursor:ew-resize}
+#meaning{max-width:580px;margin:10px auto 0;color:var(--paper);font:20px/1.45 var(--type);padding:0 20px}
+.source{border-top:1px solid var(--line);padding:29px 0}
+.source a{color:var(--wine)}
+textarea{display:block;width:100%;border:1px solid #d9c8b9;resize:vertical;min-height:330px;font:20px/1.65 var(--type);padding:22px;border-radius:12px;margin:14px 0;background:#fffdf9}
+textarea:focus{outline:2px solid var(--wine)}
+#prompt{margin-top:18px}
+#prompt p{margin:9px 0}
+#status{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:8;background:#40212b;border-radius:12px;color:white;font-size:14px;box-shadow:0 6px 24px #3212}
+#status:not(:empty){padding:12px 18px;width:max-content;max-width:90%}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+[hidden],#jump{display:none!important}
+@media(max-width:900px){
+.layout{display:block;max-width:720px;margin:auto}
+aside{position:static;display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:25px}
+aside .label,#toc,#copyall{display:none}#jump{display:block!important;max-width:66%}
+#reader .tools{margin-top:0}
+.hero{min-height:310px}.art{right:-5%}h1{font-size:10vw}.hero p{font-size:2.8vw}
+}
+@media(max-width:640px){
+.wrap{width:90%}.top{height:52px;font-size:13px}.hero{min-height:0;padding:25px 0 29px}
+.blurb{width:100%}.art{width:42%;height:62%;top:2%;right:-4%}
+.kicker{font-size:9px;gap:8px;letter-spacing:.14em}.kicker:before{width:17px}
+h1{font-size:13.6vw;margin:14px 0 24px}.hero p{font-size:clamp(20px,4.7vw,24px);text-wrap:pretty}
+nav .wrap{justify-content:space-between;gap:0}nav button{height:65px;font-size:12px;gap:4px;flex-direction:column;justify-content:center}
+nav button svg{width:19px;height:19px}main{padding:23px 0 42px}h2{font-size:34px}h3,summary{font-size:25px}
+:root{--size:19px}
+#jump{padding:8px;min-width:0;flex:1}
+.act{padding:9px 12px}.tools{gap:7px}
+#bodytext p,.reading{line-height:1.58}
+#compare svg{height:210px}
+#compare label{gap:8px}
+textarea{padding:15px}
+.row.end{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+nav,header,aside,.icon,.end,footer,.tools,#status,#compare,#prompt,textarea,#saved,.lead{display:none!important}
+body{background:white;color:black}
+.layout,main.wrap{display:block;width:100%;padding:0}
+#bodytext p,.reading{font:12pt/1.45 Georgia,serif}
+h2{font-size:18pt;break-after:avoid}
+#bodytext section+section{padding-top:10px;margin-top:10px}
+#paper{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.6 Georgia,serif}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="row top"><a class="link" href="meny.html" data-icon="back">Linns sidor</a><button class="link" id="print" data-icon="print">Skriv ut</button></div>
+<div class="hero">
+<div class="blurb"><div class="kicker">Svenska &nbsp; / &nbsp; PM</div><h1>Åh <i>Dorian!</i></h1>
+<p>Hur påverkar samhällets skönhetsideal människans identitet och självbild?</p></div>
+<button class="art" aria-label="Utforska porträttets betydelse" title="Utforska porträttet">
+<svg viewBox="0 0 480 380" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gold" x2=".95" y2=".3"><stop stop-color="#ae6837"/><stop offset=".31" stop-color="#ffe4a3"/><stop offset=".58" stop-color="#ca9155"/><stop offset=".86" stop-color="#f8d08f"/><stop offset="1" stop-color="#93512d"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#fff3c8"/><stop offset="1" stop-color="#c88c56"/></radialGradient>
+<linearGradient id="petals" x2="0" y2="1"><stop stop-color="#ea8c86"/><stop offset=".5" stop-color="#ae3748"/><stop offset="1" stop-color="#540f27"/></linearGradient>
+<clipPath id="oval"><ellipse cx="240" cy="189" rx="117" ry="148"/></clipPath>
+<g id="spark" fill="#ffe2a3"><path d="M0-17Q1-1 11 0Q1 1 0 17Q-1 1-11 0Q-1-1 0-17"/></g>
+<g id="leaf" stroke="#dcac6c" stroke-width="1.1"><path d="M0 0Q-30-14-14-54Q9-35 0 0" fill="#521e27"/><path d="M0 0L-14-54M-4-16l-12-10M-6-24l-10-10M-8-32l-9-10M-5-19l5-12M-8-30l4-9M-2-9l4-13"/></g>
+<g id="sprig" stroke="#d0a063" stroke-width="1.6">
+<path d="M0 0Q-89-45-83-142M-45-34Q-103-54-130-96M-74-76Q-68-110-54-121"/>
+<use href="#leaf" transform="translate(-82 -122) rotate(-17)"/><use href="#leaf" transform="translate(-80 -89) rotate(-38)"/><use href="#leaf" transform="translate(-76 -72) rotate(37) scale(.8)"/>
+<use href="#leaf" transform="translate(-102 -67) rotate(-48) scale(.94)"/><use href="#leaf" transform="translate(-49 -36) rotate(-59)"/><use href="#leaf" transform="translate(-35 -25) rotate(-80) scale(.78)"/>
+<use href="#leaf" transform="translate(-22 -16) rotate(-92) scale(.93)"/><use href="#leaf" transform="translate(-69 -62) rotate(25) scale(.74)"/>
+<path d="M-23-18Q-96-31-128-15M-90-24l-18 17M-95-24l-26-6"/>
+<g fill="#e1ae6f"><circle cx="-128" cy="-15" r="3"/><circle cx="-108" cy="-7" r="3"/><circle cx="-121" cy="-30" r="3"/></g>
+</g>
+<g id="rose" stroke="#5d1324" stroke-width="1.5" fill="url(#petals)">
+<path d="M-32-11Q-41-42-10-36Q7-47 20-31Q43-32 37-6Q51 11 27 25Q15 45-9 33Q-35 40-35 14Q-50 0-32-11"/>
+<path d="M-25 7Q-34-36-7-28Q17-33 22-12Q14-5 5 4Z"/>
+<path d="M-30-7Q-11 9 10 5Q-4 35-30 21Q-38 9-30-7M-10-15Q26-44 34-13Q35 8 5 9Q13-13-10-15"/>
+<path d="M-19-12Q-15-26 4-17Q21-14 17 1Q9 17-11 8Q-21-3-19-12M-7 0Q-17-12-6-13Q6-15 9-3Q0-8-7 0M-8 0Q6-10 10-1Q6 10-8 0"/>
+<path d="M-18 12Q18 15 34-8Q38 15 15 27Q1 35-18 12" />
+</g>
+<g id="orn" stroke="url(#gold)" stroke-width="1.9"><path d="M0 0Q-19 10-47 5Q-18 3-14-8Q-2-4 0 0Q2-4 14-8Q18 3 47 5Q19 10 0 0M0 0Q-13-10 0-21Q13-10 0 0" fill="#4a1421"/><circle r="4" fill="#f3c585"/></g>
+<g id="portrait">
+<ellipse cx="240" cy="189" rx="135" ry="166" fill="#421725" stroke="url(#gold)" stroke-width="3"/>
+<ellipse cx="240" cy="189" rx="130" ry="161" stroke="url(#gold)" stroke-width="5"/>
+<ellipse cx="240" cy="189" rx="125" ry="156" stroke="#e9b873" stroke-width="3.5" stroke-dasharray=".1 6"/>
+<ellipse cx="240" cy="189" rx="119" ry="150" fill="url(#sun)" stroke="#ffda92" stroke-width="2"/>
+<g clip-path="url(#oval)">
+<g id="rays"></g>
+<circle cx="240" cy="189" r="101" stroke="#fff2b7" opacity=".8"/>
+<path fill="#2a111d" d="M102 357L118 304Q121 284 154 272L189 252L205 220Q211 207 203 194C184 189 181 171 182 158Q165 154 174 140Q177 150 184 144Q165 124 185 106Q174 99 188 85Q186 95 194 92Q209 65 235 77Q244 63 263 70Q253 71 254 77Q274 71 287 86Q314 82 313 103Q325 106 321 125Q318 112 312 116Q317 130 299 135L297 148L305 166L301 176L316 197Q319 203 306 204L302 208L305 214L297 218L302 222L297 228Q295 228 297 236Q298 248 281 246L263 244L254 266L285 299L302 357Z"/>
+<g stroke="#c28c58" stroke-width="1.3" opacity=".8">
+<path d="M297 133Q270 147 281 158Q267 152 269 140Q252 155 259 171Q249 164 247 155Q228 165 241 183Q254 194 239 200M256 191C262 177 239 169 245 189Q250 205 256 196M251 190Q246 181 252 185M295 166Q283 162 275 172Q285 168 295 171M295 178l-11 2 9 3M284 239Q268 240 253 229M297 200l6-1"/>
+<path d="M303 122C325 91 265 87 275 107C280 117 296 105 283 102M276 85Q249 71 235 91C220 115 255 118 251 99Q246 91 240 102M229 86Q213 82 203 102Q185 106 190 123Q197 135 205 125Q207 119 200 118M262 86C243 103 273 132 289 116M230 110Q208 89 207 116Q208 139 235 128Q249 121 234 117Q222 116 228 122M195 137Q195 165 220 145Q232 134 238 145M192 155Q184 177 207 180Q222 180 216 166Q211 161 207 168M228 153Q215 163 230 179Q241 195 223 205M211 191Q219 199 214 210"/>
+<path d="M181 269L204 227L260 285L255 261M199 233L250 287L211 268L217 296L246 339M196 247L161 276L189 279L178 289L227 340M145 290L128 312M157 289L131 323M170 287L142 322M243 244L251 238M244 247L258 238M245 250L259 241M246 253L260 244"/>
+</g>
+<path d="M204 224L258 280L251 291L199 233Z M257 272L276 258L275 292L260 284Z" fill="#f1ca8c"/>
+<g id="cracks" opacity=".34" stroke="#fff4c4" stroke-width="1.4"><path d="M135 58L214 149L204 161L256 210L230 207L212 224L151 231L96 265M256 210L237 278L255 304L243 358M256 210L319 149L315 133L355 94M256 210L284 225L329 216L368 251M256 210L268 144L250 126L258 95L225 35M205 160L153 145L100 159M237 277L203 295L158 287M319 149L365 137"/></g>
+</g>
+<use href="#orn" transform="translate(240 27)"/><use href="#orn" transform="translate(240 351) scale(1 -1)"/>
+<use href="#sprig" transform="translate(191 342) rotate(-9)"/>
+<use href="#sprig" transform="translate(292 331) scale(-.91 .91) rotate(-5)"/>
+<use href="#rose" transform="translate(134 283) rotate(-32) scale(1.09)"/>
+<use href="#rose" transform="translate(173 323) rotate(17) scale(.64)"/>
+<use href="#rose" transform="translate(351 266) rotate(25) scale(.95)"/>
+<use href="#rose" transform="translate(324 306) rotate(-15) scale(.55)"/>
+</g>
+</defs>
+<use href="#portrait"/>
+<g class="spark"><use href="#spark" transform="translate(67 114)"/><use href="#spark" transform="translate(414 166) scale(.65)"/><use href="#spark" transform="translate(366 52) scale(.7)"/></g>
+<use href="#spark" transform="translate(107 64) scale(.6)"/><use href="#spark" transform="translate(394 106) scale(1.3)"/><use href="#spark" transform="translate(23 175) scale(.56)"/>
+</svg></button></div></div></header>
+<nav aria-label="Skrivrum"><div class="wrap">
+<button data-go="reader" data-icon="book" aria-pressed="true">Exempel-PM</button>
+<button data-go="analysis" data-icon="mirror" aria-pressed="false">Analys</button>
+<button data-go="write" data-icon="pen" aria-pressed="false">Skriv själv</button>
+<button data-go="sources" data-icon="source" aria-pressed="false">Källor</button>
+</div><div id="progress"></div></nav>
+<main class="wrap">
+<div id="reader" class="view">
+<div class="layout">
+<aside><div class="label">Innehåll</div><div id="toc"></div><select id="jump" aria-label="Hoppa till avsnitt"></select>
+<div class="tools"><button class="act" id="smaller" aria-label="Minska textstorlek">A−</button><button class="act" id="larger" aria-label="Öka textstorlek">A+</button></div>
+<div class="tools"><button class="act" id="copyall" data-icon="copy">Kopiera hela PM:et</button></div></aside>
+<div id="bodytext">
+<section id="inledning" data-title="Inledning">
+<h2>Inledning</h2>
+<p>Vad händer med en människa när omgivningen plötsligt börjar beundra henne för hennes utseende? I Malin Axelssons pjäs <i>Åh Dorian!</i> förändras en ung mans liv när hans bästa vän målar ett porträtt av honom. Dorian ser fortfarande ut som förut. Det som har förändrats är hur andra ser på honom.</p>
+<p>Även utanför teatern möter människor bilder som påverkar vad de uppfattar som vackert. Reklam och sociala medier kan ge intrycket att den som ser ut på ett visst sätt också har lättare att bli omtyckt. Det väcker en fråga om vilken betydelse andras blickar får för hur människor ser på sig själva.</p>
+<blockquote>Hur påverkar samhällets skönhetsideal människans identitet och självbild?</blockquote>
+</section>
+<section id="historia" data-title="Historiskt perspektiv">
+<h2>När skönhet blev en handelsvara</h2>
+<p>I artikeln ”Jakten på skönhet – historien bakom dagens kroppsideal” (forskning.se, 28 april 2026) beskriver modevetaren Emma Severinsson hur den svenska skönhetsmarknaden växte fram kring sekelskiftet 1900. Reklam, veckotidningar och film fick allt större spridning. Samtidigt erbjöd skönhetsinstitut olika sätt att förändra kroppen. Det gick exempelvis att operera vaderna för att ge dem en annan form.</p>
+<p>Exemplet med vaderna visar hur en enskild kroppsdel kan hamna i fokus för ett skönhetsideal. När en behandling marknadsförs som en förbättring förmedlar reklamen också en föreställning om vad som behöver förbättras. En person som tidigare knappt tänkt på sina vader kan då börja granska dem. På så sätt kan självbilden förändras trots att kroppen ser likadan ut som tidigare.</p>
+</section>
+<section id="flodet" data-title="Sociala medier">
+<h2>Vem jämför man sig med?</h2>
+<p>I artikeln ”Flödet av bilder med skeva skönhetsideal hotar ungas hälsa” (<i>Sydsvenskan</i>, 6 december 2021) presenteras en kunskapsöversikt som omfattar arton internationella studier om sociala medier och kroppsuppfattning. Hjärnforskaren Sissela Nutley lyfter fram jämförelsens betydelse. Enligt artikeln kan återkommande möten med idealiserade kroppar påverka ungas självkänsla och öka risken för kroppsmissnöje.</p>
+<p>Den som bläddrar genom ett flöde kan på kort tid se många människors mest noggrant utvalda bilder. För var och en av dem kanske bilden visar ett ovanligt lyckat ögonblick. För betraktaren kan samma utseende däremot framstå som vanligt, eftersom det återkommer i bild efter bild. Den egna spegelbilden jämförs då med ett urval vars begränsningar är svåra att upptäcka.</p>
+<p>Jämförelsen berör först självbilden, alltså hur individen uppfattar sig själv. Om den också börjar styra vilka sammanhang personen vågar delta i eller vilka sidor av sig själv hon visar andra, kan den med tiden påverka identiteten.</p>
+</section>
+<section id="dorian" data-title="Dorians förändring">
+<h2>Den beundrade Dorian</h2>
+<p>I Riksteaterns uppsättning av <i>Åh Dorian!</i> (2026) närmar sig Dorian idealet som andra kanske upplever att de står långt ifrån. Till en början är han försiktig. När porträttet gör honom populär upptäcker han vilka möjligheter hans utseende ger honom. Den äldre Harry uppmuntrar honom att dra fördel av sin ungdom och skönhet, även när andra riskerar att fara illa.</p>
+<p>Harry kan tolkas som en röst för de värderingar som Dorian möter i sin omgivning. Beundran lär Dorian att hans utseende har ett värde. Harry går ett steg längre genom att visa hur han kan använda det värdet. När Dorian börjar handla efter Harrys råd blir det tydligt hur en uppfattning om det egna utseendet kan få betydelse för vilka val man gör och hur man behandlar andra.</p>
+<p>Förändringen syns tydligast i porträttet. Dorian förblir ung medan ansiktet på målningen blir alltmer förvridet. En möjlig tolkning är att bilden bär spåren av handlingar som omgivningen har svårt att se när den betraktar honom. Publiken får därmed tillgång till två versioner av Dorian och tvingas ta ställning till vilken som bäst visar vem han har blivit.</p>
+</section>
+<section id="spegel" data-title="Porträttet och flödet">
+<h2>Två bilder som gör tvärtom</h2>
+<p>En noggrant utvald bild på sociala medier kan dölja det som personen helst vill hålla för sig själv. Dorians porträtt fungerar på motsatt sätt. Där blir just det som han vill dölja synligt. Det är i stället hans oförändrade ansikte som liknar den idealiserade bilden i flödet.</p>
+<p>Medan Nutley uppmärksammar den som betraktar andras bilder, väcker pjäsen frågan om vad det innebär att själv vara den som andra beundrar. Uppmärksamheten kan ge Dorian större frihet att handla som han vill. Samtidigt blir hans ställning beroende av en egenskap som människor vanligtvis förlorar med tiden, nämligen ungdomen. Det som ger honom frihet kan därför också göra honom sårbar.</p>
+</section>
+<section id="slutsats" data-title="Slutsats">
+<h2>Slutsats</h2>
+<p>Samhällets skönhetsideal kan påverka självbilden genom att ge människor en måttstock för hur de bedömer sitt utseende. Reklamen kan rikta uppmärksamheten mot en viss del av kroppen, medan upprepade jämförelser i sociala medier kan få ett ovanligt utseende att framstå som normalt.</p>
+<p>Identiteten påverkas när dessa bedömningar börjar styra människans val och värderingar. Dorians utveckling visar att även den som uppfyller ett ideal kan bli beroende av det. Om omgivningen främst uppskattar en människa för hennes utseende kan hon till slut själv börja se det som sin viktigaste egenskap. Då får andras blickar betydelse för både hur hon uppfattar sig själv och vem hon väljer att bli.</p>
+</section>
+<div class="row end"><button class="act" data-icon="copy" id="copyend">Kopiera PM</button><button class="act primary" data-go="analysis">Utforska analysen →</button></div>
+</div></div></div>
+<div id="analysis" class="view narrow" hidden>
+<h2>Vad visar porträttet?</h2>
+<p class="lead">Dra i reglaget och följ hur samma ansikte kan berätta två olika historier. Sprickorna är en illustration av en möjlig tolkning.</p>
+<div id="compare"><svg viewBox="0 0 480 380" aria-hidden="true"><use href="#portrait"/></svg>
+<label>Yttre<input type="range" min="0" max="100" value="45" id="range" aria-label="Från yttre till inre">Inre</label>
+<p id="meaning" aria-live="polite"></p></div>
+<div class="label">Fördjupa resonemanget</div>
+<details open><summary>Självbild, identitet och självkänsla</summary>
+<p class="reading"><b>Självbild</b> handlar om hur jag ser på mig själv. Dorian upptäcker att andra tycker att han är vacker. Vad händer om han börjar se sig själv framför allt genom deras ögon?</p>
+<p class="reading"><b>Självkänsla</b> handlar om vilket värde jag upplever att jag har. Skulle Dorian känna sig lika värdefull om beundran försvann?</p>
+<p class="reading"><b>Identitet</b> handlar om vem jag är och vad jag står för. När Dorian börjar använda sin skönhet för att få sin vilja igenom märks det i hans handlingar. Här går det att visa hur en självbild kan påverka en identitet.</p></details>
+<details><summary>Harry och bekräftelsen</summary>
+<p class="reading">Harry sätter ord på något som omgivningen redan visar genom sitt bemötande. Dorian har fördelar av sitt utseende. Fundera på varför Harrys råd blir övertygande just när Dorian får uppleva de fördelarna.</p>
+<blockquote>En invändning är att Harry påverkar Dorian mer än skönhetsidealet gör. Men skulle hans råd ha fungerat om Dorian aldrig hade fått någon uppmärksamhet för sitt utseende?</blockquote></details>
+<details><summary>Ungdom, makt och rädsla</summary>
+<p class="reading">Det går att läsa Dorians eviga ungdom som en önskedröm. Pröva sedan att vända på tanken. Om ungdom är det som ger honom makt blir åldrandet också ett hot mot hans sociala ställning. Knyt det till reklamens löfte om att bevara ett ungt utseende.</p></details>
+<details><summary>Porträttet som omvänt filter</summary>
+<p class="reading">En profilbild kan väljas för att dölja något. Dorians porträtt avslöjar det han helst skulle slippa se. Förklara vad den skillnaden gör med jämförelsen. Är det kanske Dorians ansikte som fungerar som ett filter?</p></details>
+<details><summary>Från scen till analys</summary>
+<p class="reading">Välj ett ögonblick du minns. Beskriv först en blick, en gest eller en förändring i ljuset. Förklara sedan hur detaljen påverkade din bild av Dorian. Avsluta med en koppling till frågeställningen.</p>
+<blockquote>När … syns det att … Det kan tolkas som … För Dorians självbild innebär det att …</blockquote></details>
+<div class="row end"><button class="act" data-go="reader">Till exempeltexten</button><button class="act primary" data-go="write">Skriv själv →</button></div></div>
+<div id="write" class="view narrow" hidden>
+<h2>Mitt PM</h2><p class="lead">Hur påverkar samhällets skönhetsideal människans identitet och självbild?</p>
+<div class="tools"><select id="guide" aria-label="Välj skrivstöd"></select><button class="act" id="show">Visa exempel</button></div>
+<div class="box" id="prompt"><div class="label">Skrivstöd</div><p id="hint"></p><div id="sample" hidden></div></div>
+<textarea id="draft" placeholder="Börja skriva här …" aria-label="Hela mitt PM" spellcheck="true"></textarea>
+<div class="row"><small id="saved" role="status"></small><b id="words">0 ord</b></div>
+<p class="muted" style="margin:10px 0 20px">Alla avsnitt delar samma skrivyta. Texten sparas bara i den här webbläsaren på enheten. Ladda ner en kopia om du vill ha den kvar på andra enheter.</p>
+<div class="tools"><button class="act primary" id="export" data-icon="save">Ladda ner .txt</button><button class="act" data-icon="copy" id="copydraft">Kopiera text</button><button class="act" id="printdraft" data-icon="print">Skriv ut</button></div>
+<div hidden id="paper"></div>
+</div>
+<div id="sources" class="view narrow" hidden><h2>Källor och referat</h2>
+<p class="lead">Använd artiklarna för att ge belägg och pjäsen för att visa hur idealen kan gestaltas. Nedan finns förslag på referat med egna ord.</p>
+<div class="source"><div class="label">Forskning.se · 28 april 2026</div><h3>Jakten på skönhet – historien bakom dagens kroppsideal</h3>
+<p>Modevetaren Emma Severinsson intervjuas om den svenska skönhetsmarknadens historia. Hon är forskaren som uttalar sig i texten.</p>
+<p><b>Referatförslag</b> &nbsp; Enligt Emma Severinsson, som intervjuas på forskning.se, bidrog bland annat veckopressens spridning till att skönhetsmarknaden växte kring år 1900.</p>
+<p><a href="https://forskning.se/2026/04/28/historien-bakom-dagens-kroppsideal/" target="_blank" rel="noopener">Läs artikeln på forskning.se ↗</a></p></div>
+<div class="source"><div class="label">Sydsvenskan · 6 december 2021</div><h3>Flödet av bilder med skeva skönhetsideal hotar ungas hälsa</h3>
+<p>Artikeln i texthäftet återger en översikt av 18 studier. Sissela Nutley är en av forskarna bakom översikten. Hänvisa till artikeln när det är den du har läst.</p>
+<p><b>Referatförslag</b> &nbsp; I Sydsvenskan förklarar hjärnforskaren Sissela Nutley hur jämförelser med idealiserade bilder kan påverka ungas mående.</p></div>
+<div class="source"><div class="label">Riksteatern · 2026</div><h3>Åh Dorian!</h3>
+<p>Malin Axelsson står för manus och regi i denna fria tolkning av Oscar Wildes roman <i>Dorian Grays porträtt</i>. Utgå från det du såg på scenen när du beskriver föreställningen.</p>
+<p><b>Händelse</b> &nbsp; Porträttet förändras medan Dorian förblir ung.</p>
+<p><b>Egen tolkning</b> &nbsp; Förändringen kan läsas som ett tecken på att Dorians handlingar påverkar vem han blir, även när de inte lämnar spår i hans ansikte.</p>
+<p><a href="https://www.riksteatern.se/forestallningar/ah-dorian/202612011000-139706G" target="_blank" rel="noopener">Se Riksteaterns presentation ↗</a></p></div>
+<div class="box"><h3>Innan du lämnar in</h3><p>Kontrollera om skribenternas namn står längre fram i texthäftet. Ange dem i så fall enligt lärarens anvisningar. Läs igenom slutsatsen och leta efter ett svar på både hur man ser på sig själv och hur man väljer att agera.</p></div></div>
+</main><footer><div class="wrap row"><a class="link" data-icon="back" href="meny.html">Linns sidor</a><button id="up">Till toppen ↑</button></div></footer>
+<div id="status" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const icons={
+back:"M20 12H4m7-7-7 7 7 7",book:"M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
+mirror:"M5 10a7 8 0 1 0 14 0 7 8 0 1 0-14 0M12 18v4m-3 0h6M9 10l3-4m-1 7 4-5",
+pen:"M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM15 5l4 4M13 21h8",
+source:"M5 3h14v18l-7-5-7 5zM9 7h6m-6 4h4",
+copy:"M9 8h12v13H9zM15 5V3H3v13h3",save:"M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5",
+print:"M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zM18 11h1"};
+function icon(key){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'}
+all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+for(let i=0;i<120;i++)$('#rays').insertAdjacentHTML('beforeend','<path transform="rotate('+3*i+' 240 189)" fill="#ffefb5" opacity=".34" d="M240 189L240 14L243 14Z"/>');
+const sections=all('#bodytext section'),nav=$('nav'),draft=$('#draft'),storageKey='linn.dorian.pm.v1';
+let timer,current='reader';
+function say(t){clearTimeout(timer);$('#status').textContent=t;timer=setTimeout(()=>$('#status').textContent='',2500)}
+async function copy(t){
+ if(!t.trim())return say('Skriv något först.');
+ try{await navigator.clipboard.writeText(t);say('Texten är kopierad.')}
+ catch{const temp=document.createElement('textarea');temp.value=t;temp.style.position='fixed';temp.style.top='0';document.body.append(temp);temp.select();let ok=false;try{ok=document.execCommand('copy')}catch{} temp.remove();say(ok?'Texten är kopierad.':'Markera texten och välj Kopiera.')}
+}
+function plain(s){return all('#'+s.id+' h2,#'+s.id+' p,#'+s.id+' blockquote').map(e=>e.textContent).join('\n\n')}
+sections.forEach((s,i)=>{
+ const title=s.dataset.title,heading=s.querySelector('h2'),line=document.createElement('div'),b=document.createElement('button');
+ line.className='row';s.prepend(line);line.append(heading,b);b.className='icon';b.innerHTML=icon('copy');b.title='Kopiera avsnittet '+title;b.setAttribute('aria-label',b.title);b.onclick=()=>copy(plain(s));
+ $('#toc').insertAdjacentHTML('beforeend','<a href="#'+s.id+'"><span>0'+(i+1)+'</span>'+title+'</a>');
+ for(let id of ['#jump','#guide'])$(id).add(new Option(title,i));
+});
+$('#copyend').onclick=$('#copyall').onclick=()=>copy(sections.map(plain).join('\n\n'));
+$('#jump').onchange=e=>sections[e.target.value].scrollIntoView();
+function track(){
+ const root=document.documentElement;
+ const total=root.scrollHeight-innerHeight;
+ $('#progress').style.width=current==='reader'?Math.min(100,100*Math.max(0,scrollY)/(total||1))+'%':'0';
+ if(current!=='reader')return;
+ let n=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=135)n=i});
+ if(scrollY>=total-3)n=sections.length-1;
+ $('#jump').value=n;all('#toc a').forEach((a,i)=>a.classList.toggle('active',n===i));
+}
+function change(view){
+ current=view;all('.view').forEach(e=>e.hidden=e.id!==view);
+ all('nav button').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.go===view)));
+ $('#print').hidden=view==='write'||view==='analysis';
+ $('#cracks').style.opacity=view==='analysis'?$('#range').value/100:.34;
+ track()
+}
+function route(){
+ const id=location.hash.slice(1),anchor=sections.find(s=>s.id===id);
+ change(['analysis','write','sources'].includes(id)?id:'reader');
+ if(anchor)anchor.scrollIntoView();else if(!id)scrollTo(0,0);
+ if(!anchor&&id)scrollTo(0,$('header').offsetHeight);
+ track()
+}
+function go(id){if(location.hash==='#'+id)route();else location.hash=id}
+all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('.art').onclick=()=>go('analysis');
+$('#up').onclick=()=>scrollTo({top:0});
+addEventListener('hashchange',route);addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
+function adjust(n){
+ const size=Math.max(16,Math.min(28,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--size'))+n));
+ document.documentElement.style.setProperty('--size',size+'px');say('Textstorlek '+size+' px');track()
+}
+$('#larger').onclick=()=>adjust(2);$('#smaller').onclick=()=>adjust(-2);
+function compare(){
+ const n=Number($('#range').value);
+ if(current==='analysis')$('#cracks').style.opacity=n/100;
+ $('#compare use').style.filter='saturate('+(1-n*.008)+') brightness('+(1-n*.003)+')';
+ $('#meaning').textContent=n<32?'Andra ser en ung och vacker man. Vad tror de sig veta om honom utifrån hans utseende?':n<68?'Ansiktet är sig likt, men bilden börjar spricka. Vad ser publiken som omgivningen missar?':'Porträttet bär spår av Dorians val. Vilket av de två ansiktena säger mest om vem han har blivit?'
+}
+$('#range').oninput=compare;compare();
+const hints=['Introducera pjäsen och problemet. Avsluta inledningen med frågeställningen.','Använd Severinssons exempel med vaderna. Hur kan reklam få någon att upptäcka en ny ”brist”?','Presentera Nutleys resonemang. Förklara hur ett flöde av utvalda bilder kan förändra vad som känns normalt.','Beskriv en scen du minns. Vilket val gör Dorian och vad säger det om hans värderingar?','Jämför ett filter med porträttet. Vad döljer det ena och vad visar det andra?','Besvara båda delarna av frågan. Ta med den som upplever att den avviker från idealet och den som uppfyller det.'];
+function guide(){
+ const i=Number($('#guide').value);$('#hint').textContent=hints[i];
+ $('#sample').innerHTML=sections[i].innerHTML;$('#sample').firstElementChild.remove();
+ $('#sample').className='reading';$('#sample').hidden=true;$('#show').textContent='Visa exempel';
+}
+$('#show').onclick=()=>{let e=$('#sample');e.hidden=!e.hidden;$('#show').textContent=e.hidden?'Visa exempel':'Dölj exempel'};
+$('#guide').onchange=guide;guide();
+function count(){let t=draft.value;$('#words').textContent=(t.match(/\S+/g)||[]).length+' ord';$('#paper').textContent=t}
+try{draft.value=localStorage.getItem(storageKey)||'';$('#saved').textContent=draft.value?'Utkast hämtat':'Sparas automatiskt'}catch{$('#saved').textContent='Lokal lagring är avstängd'}
+count();
+draft.oninput=()=>{count();try{localStorage.setItem(storageKey,draft.value);$('#saved').textContent='Sparat på enheten'}catch{$('#saved').textContent='Kunde inte spara. Ladda ner en kopia.'}};
+$('#copydraft').onclick=()=>copy(draft.value);
+$('#export').onclick=()=>{
+ if(!draft.value.trim())return say('Skriv något först.');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));a.download='Mitt-PM-Dorian.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('#printdraft').onclick=()=>draft.value.trim()?window.print():say('Skriv något först.');
+$('#print').onclick=()=>window.print();route();
+</script></body></html>
